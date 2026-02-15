@@ -14,8 +14,35 @@ The data is returned as a Pandas dataframe.
 
 `pip install Darwinex-ticks`
     
-Pandas library is required. Ipywidgets optional, only for progress bar in 
-Jupyter notebooks.
+### Requirements
+- pandas >= 1.5.0
+- ipywidgets >= 8.0.0 (optional, for progress bar in Jupyter notebooks)
+
+For development/testing:
+- pytest >= 7.0.0
+
+
+## Testing
+
+Run tests with pytest:
+
+```bash
+pip install pytest
+pytest tests/ -v
+```
+
+### Integration Tests
+
+To run integration tests with real Darwinex FTP credentials:
+
+```bash
+export DARWINEX_USER="your_username"
+export DARWINEX_PASS="your_password"
+export DARWINEX_HOST="tickdata.darwinex.com"  # optional, default provided
+pytest tests/test_integration.py -v
+```
+
+Integration tests will be skipped if credentials are not provided.
 
 
 ## Example 
